@@ -27,9 +27,9 @@
       "icon": "build/icon.png"
     },
     "appx": {
-      "identityName": "KhaderUraiqat.FootStars",
-      "publisher": "CN=00000000-0000-0000-0000-000000000000",
-      "publisherDisplayName": "خضر أحمد عريقات",
+      "identityName": "AboKhader.FootStars",
+      "publisher": "CN=6F7DEFF2-4122-4064-9EA1-202916C5918B",
+      "publisherDisplayName": "Abo Khader",
       "displayName": "نجوم الملاعب FootStars",
       "languages": [
         "ar-JO",
