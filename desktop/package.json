@@ -1,0 +1,30 @@
+{
+  "name": "footstars",
+  "productName": "نجوم الملاعب FootStars",
+  "version": "1.0.0",
+  "description": "ألبوم نجوم كرة القدم العالميين — من إعداد خضر أحمد عريقات",
+  "author": "خضر أحمد عريقات",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win appx nsis"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.uraiqat.footstars",
+    "files": ["main.js", "app/**/*"],
+    "win": { "target": ["appx", "nsis"], "icon": "build/icon.png" },
+    "appx": {
+      "identityName": "REPLACE_WITH_PARTNER_CENTER_IDENTITY_NAME",
+      "publisher": "CN=REPLACE_WITH_PARTNER_CENTER_PUBLISHER_ID",
+      "publisherDisplayName": "خضر أحمد عريقات",
+      "displayName": "نجوم الملاعب FootStars",
+      "languages": ["ar-JO", "en-US"],
+      "backgroundColor": "#0a4728"
+    },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true }
+  }
+}

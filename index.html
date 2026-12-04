@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0a4728">
+<link rel="icon" href="icon-192.png">
+<title>نجوم الملاعب FootStars</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
+<style>
+/* VOICE: a floodlit match night — energetic, collectible, but every fact sourced and dated.
+   IDEA: a sticker album / trading-card binder of football stars; each card opens into a full dossier.
+   PICTURE: a night pitch drawn in SVG under floodlights, with a fan of player cards across it.
+   COLOUR and TYPE: pitch green dominant, chalk white, one sharp signal red-orange; Reem Kufi titles + IBM Plex Sans Arabic.
+   LAYOUT: sticky tab bar, album grid of cards, full-screen dossier with its own section tabs. */
+:root{color-scheme:light dark;--bg:light-dark(#f3f6f1,#07140e);--panel:light-dark(#ffffff,#0d2318);--ink:light-dark(#0b1a12,#eef5ef);--mute:light-dark(#4d6157,#9db5a6);--pitch:#0f5d36;--pitch2:#0a4728;--chalk:#f4f8f2;--acc:#ff4d2e;--line:light-dark(#d5e0d8,#1d3a2a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Reem Kufi","IBM Plex Sans Arabic",sans-serif;line-height:1.15;text-wrap:balance;margin:0}
+a{color:inherit}
+button,input,select{font:inherit;font-size:16px}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--pitch2);color:var(--chalk);box-shadow:0 2px 12px #0005}
+.top .wrap{display:flex;align-items:center;gap:14px;padding:8px max(5vw,16px);flex-wrap:wrap}
+.brand{font:700 22px "Reem Kufi",sans-serif;display:flex;align-items:center;gap:8px;text-decoration:none}
+.brand svg{width:30px;height:30px}
+.tabs{display:flex;gap:4px;overflow-x:auto;margin-inline-start:auto}
+.tabs a{flex:none;text-decoration:none;padding:10px 14px;border-radius:999px;font-weight:500;min-height:44px;display:flex;align-items:center}
+.tabs a[aria-current=page]{background:var(--chalk);color:var(--pitch2)}
+</style>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#players"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#fff"/><path d="M16 7l5 3.6-1.9 5.9h-6.2L11 10.6z" fill="#0b1a12"/><path d="M5 14l6-3.4M27 14l-6-3.4M10 25l3-8.5M22 25l-3-8.5" stroke="#0b1a12" stroke-width="1.6"/></svg>نجوم الملاعب</a>
+  <nav class="tabs" aria-label="الأقسام">
+    <a href="#players">اللاعبون</a><a href="#quiz">التحدي والمسابقات</a><a href="#compare">المقارنة</a><a href="#news">آخر الأخبار</a><a href="#star">كيف تصبح نجماً</a><a href="#about">عن التطبيق</a>
+  </nav>
+</div></header>
+
+<style>
+.hero{background:radial-gradient(120% 90% at 50% -10%,#2e8a57 0%,var(--pitch) 38%,var(--pitch2) 100%);color:var(--chalk);position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px;align-items:center}
+.hero h1{font-size:clamp(34px,5vw,56px)}
+.hero p{max-width:34em;color:#d9eadf;font-size:17px}
+.credit{display:inline-flex;gap:8px;align-items:center;margin-top:14px;padding:8px 14px;border:1px solid #ffffff44;border-radius:999px;font-weight:700}
+.credit b{color:#ffd2c8}
+.stats{display:flex;gap:22px;margin-top:18px;flex-wrap:wrap}
+.stats div{font:700 30px "Reem Kufi"}.stats small{display:block;font:500 13px "IBM Plex Sans Arabic";color:#cfe3d6}
+.fig{position:relative;min-height:320px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.fig{min-height:250px}}
+</style>
+<section class="hero band" id="hero"><div class="wrap">
+  <div>
+    <h1>ألبوم نجوم كرة القدم العالميين</h1>
+    <p>ملفّ كامل لكل نجم: المسيرة والألقاب، الحياة والهوايات، الصفقات والثروة، الإصابات، المهارات وتمارينها، آخر الأخبار والعروض، وتحديات ممتعة تختبر بها معلوماتك.</p>
+    <div class="credit">من إعداد: <b>خضر أحمد عريقات</b></div>
+    <div class="stats" id="heroStats"></div>
+  </div>
+  <div class="fig" id="heroFig"><svg id="heroSvg" role="img" aria-label="ملعب ليلي تحت الأضواء مع بطاقات لاعبين"></svg></div>
+</div></section>
+
+<style>
+main section[data-view]{display:none}main section[data-view].on{display:block}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.bar input,.bar select{min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink)}
+.bar input{flex:1 1 220px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;transition:transform .2s}
+.card:hover{transform:translateY(-4px)}
+.card .av{aspect-ratio:1/1;display:block}
+.card .meta{padding:10px 12px 14px}
+.card h3{font-size:19px}
+.card .sub{color:var(--mute);font-size:14px}
+.chip{display:inline-block;font-size:13px;padding:2px 9px;border-radius:999px;background:light-dark(#e6efe9,#163525);margin:4px 0 0 4px}
+.chip.hurt{background:var(--acc);color:#fff}
+.empty{padding:40px;text-align:center;color:var(--mute)}
+.sec-h{font-size:clamp(26px,3.4vw,38px);margin-bottom:6px}
+.lead{color:var(--mute);margin:0 0 18px}
+</style>
+<main>
+<section class="band on" data-view="players" id="v-players"><div class="wrap">
+  <h2 class="sec-h">ألبوم اللاعبين</h2>
+  <p class="lead" id="countLine">جارٍ تحميل البيانات…</p>
+  <div class="bar">
+    <input id="q" type="search" placeholder="ابحث بالاسم أو النادي أو الجنسية أو اللقب" aria-label="بحث">
+    <select id="fPos" aria-label="المركز"><option value="">كل المراكز</option></select>
+    <select id="fLeague" aria-label="الدوري"><option value="">كل الدوريات</option></select>
+    <select id="fSort" aria-label="الترتيب"><option value="name">ترتيب: الاسم</option><option value="value">القيمة السوقية</option><option value="young">الأصغر سناً</option><option value="old">الأكبر سناً</option></select>
+  </div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<style>
+.dossier{background:var(--bg)}
+.dhead{background:linear-gradient(135deg,var(--c1,#0f5d36),var(--pitch2));color:#fff;border-radius:22px;padding:clamp(16px,3vw,30px);display:grid;grid-template-columns:180px minmax(0,1fr);gap:22px;align-items:center}
+.dhead .av{width:180px;height:180px;border-radius:18px;background:#0002}
+.dhead h2{font-size:clamp(30px,4.4vw,48px)}
+.dhead .en{opacity:.85;direction:ltr;text-align:right}
+.kv{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:10px;font-size:15px}
+.kv span b{font-weight:700}
+.back{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);margin-bottom:14px}
+.dtabs{display:flex;gap:6px;overflow-x:auto;margin:18px 0;padding-bottom:4px}
+.dtabs button{flex:none;min-height:44px;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.dtabs button[aria-selected=true]{background:var(--pitch);color:#fff;border-color:var(--pitch)}
+.pane{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.6vw,28px)}
+.pane h3{font-size:22px;margin:18px 0 8px}.pane h3:first-child{margin-top:0}
+.pane ul{padding-inline-start:20px;margin:6px 0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:8px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+td.n,th.n{text-align:left;white-space:nowrap;font-variant-numeric:tabular-nums}
+.meter{display:grid;grid-template-columns:7em minmax(0,1fr) 2.4em;gap:8px;align-items:center;margin:6px 0}
+.meter i{display:block;height:12px;border-radius:6px;background:light-dark(#e3ebe5,#173427)}
+.meter i b{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--pitch),#36b26b)}
+.tl{list-style:none;padding:0;margin:0;border-inline-start:3px solid var(--pitch)}
+.tl li{position:relative;padding:6px 18px 10px 0;margin-inline-start:0}
+.tl li::before{content:"";position:absolute;inset-inline-start:-9px;top:12px;width:13px;height:13px;border-radius:50%;background:var(--acc)}
+.tl b{font:700 18px "Reem Kufi";margin-inline-end:8px}
+.ex{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}
+.ex h4{margin:0 0 4px;font-size:17px}
+.note{font-size:13px;color:var(--mute)}
+.pane a,.pane li,.pane td{overflow-wrap:anywhere}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:12px;background:var(--pitch);color:#fff;text-decoration:none}
+.links a.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.news{list-style:none;padding:0;margin:0}
+.news li{padding:10px 0;border-bottom:1px solid var(--line)}
+.news time{color:var(--mute);font-size:14px;white-space:nowrap}
+@media(max-width:600px){.dhead{grid-template-columns:minmax(0,1fr);text-align:center}.dhead .av{margin:0 auto;width:150px;height:150px}.kv{justify-content:center}.dhead .en{text-align:center}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<section class="band dossier" data-view="player" id="v-player"><div class="wrap" id="dossier"></div></section>
+
+<style>
+.qz{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px}
+.modes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.modes button{min-height:44px;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.modes button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.qbox{background:var(--pitch);color:#fff;border-radius:22px;padding:clamp(18px,3vw,30px);min-height:340px;position:relative}
+.qbox h3{font-size:clamp(22px,2.8vw,30px);margin:8px 0 16px}
+.opts{display:grid;gap:10px}
+.opts button{min-height:52px;text-align:start;padding:10px 16px;border-radius:14px;border:2px solid #ffffff55;background:#ffffff14;color:#fff;font-size:17px}
+.opts button.ok{background:#22c55e;border-color:#22c55e}.opts button.no{background:var(--acc);border-color:var(--acc)}
+.qtop{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:700}
+.timer{height:8px;border-radius:4px;background:#ffffff30;overflow:hidden;margin-top:8px}.timer b{display:block;height:100%;background:#ffd166;transition:width .25s linear}
+.clues{margin:0 0 14px;padding-inline-start:20px}
+.side{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
+.big{font:700 44px "Reem Kufi"}
+.next{margin-top:14px;min-height:48px;padding:10px 20px;border:0;border-radius:12px;background:#fff;color:var(--pitch2);font-weight:700}
+.badges{display:flex;flex-wrap:wrap;gap:6px}
+.badge{padding:6px 10px;border-radius:10px;background:light-dark(#e6efe9,#163525);font-size:14px}
+.badge.got{background:var(--acc);color:#fff}
+@media(max-width:820px){.qz{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" data-view="quiz" id="v-quiz"><div class="wrap">
+  <h2 class="sec-h">التحدي والمسابقات</h2>
+  <p class="lead">اختر طوراً واجمع النقاط والشارات. كل سؤال مبني على بيانات اللاعبين الموثّقة داخل التطبيق.</p>
+  <div class="modes" id="modes"></div>
+  <div class="qz"><div class="qbox" id="qbox"></div><aside class="side" id="qside"></aside></div>
+</div></section>
+
+<section class="band" data-view="compare" id="v-compare"><div class="wrap">
+  <h2 class="sec-h">مواجهة مباشرة: قارن بين نجمين</h2>
+  <p class="lead">التقييمات أرقام تقديرية من 0 إلى 99 مبنية على الإحصائيات العامة، وليست تقييمات رسمية.</p>
+  <div class="bar"><select id="cA" aria-label="اللاعب الأول"></select><select id="cB" aria-label="اللاعب الثاني"></select></div>
+  <div class="pane" id="cmp"></div>
+</div></section>
+
+<section class="band" data-view="news" id="v-news"><div class="wrap">
+  <h2 class="sec-h">آخر الأخبار</h2>
+  <p class="lead">أحدث الأخبار المجمّعة من مصادر موثوقة حتى تاريخ آخر تحقق، مع روابط مباشرة للأخبار الحيّة لكل لاعب.</p>
+  <div class="bar"><select id="nP" aria-label="تصفية حسب اللاعب"><option value="">كل اللاعبين</option></select></div>
+  <div class="cols"><div class="pane"><h3>الأحدث</h3><ul class="news" id="newsList"></ul></div><div class="pane"><h3>أخبار حيّة الآن</h3><p class="note">تفتح في المتصفح وتعرض آخر ما نُشر لحظياً.</p><div class="links" id="liveLinks"></div></div></div>
+</div></section>
+
+<style>
+.steps{counter-reset:s;list-style:none;padding:0;display:grid;gap:12px}
+.steps li{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px 14px 16px;position:relative;padding-inline-start:64px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:14px;top:14px;width:36px;height:36px;border-radius:50%;background:var(--pitch);color:#fff;display:grid;place-items:center;font:700 18px "Reem Kufi"}
+.steps h4{margin:0 0 4px;font-size:18px}
+</style>
+<section class="band" data-view="star" id="v-star"><div class="wrap">
+  <h2 class="sec-h">كيف تصبح نجماً مثلهم؟</h2>
+  <p class="lead">خريطة طريق عملية مستخلصة من مسيرات النجوم في التطبيق، تبدأ من الحيّ وتنتهي بالملاعب الكبرى.</p>
+  <ol class="steps" id="steps"></ol>
+  <div class="pane" style="margin-top:18px"><h3>دروس من النجوم أنفسهم</h3><div class="cols" id="lessons"></div></div>
+</div></section>
+
+<section class="band" data-view="about" id="v-about"><div class="wrap">
+  <h2 class="sec-h">عن التطبيق</h2>
+  <div class="cols">
+    <div class="pane"><h3>من إعداد</h3><p style="font:700 26px 'Reem Kufi'">خضر أحمد عريقات</p><p>تطبيق تثقيفي وترفيهي مجاني عن نجوم كرة القدم العالميين.</p><p class="note" id="verLine"></p></div>
+    <div class="pane"><h3>المصادر ومنهجية التحقق</h3><p>جُمعت البيانات بالبحث الحيّ من مصادر عالمية: Transfermarkt، المواقع الرسمية للأندية والاتحادات، FIFA، UEFA، BBC Sport، ESPN، Reuters، The Athletic، Forbes، والحسابات الرسمية للاعبين. لكل لاعب قائمة مصادره داخل ملفه، وتاريخ آخر تحقق.</p></div>
+    <div class="pane"><h3>الخصوصية والأمانة</h3><ul><li>لا يعرض التطبيق أرقام هواتف أو بريداً شخصياً أو عناوين سكن. التواصل عبر الحسابات الرسمية الموثّقة وجهات الإدارة المعلنة فقط.</li><li>الأبناء: العدد فقط حمايةً للقاصرين.</li><li>الديانة تُذكر فقط إذا صرّح بها اللاعب علناً، مع المصدر.</li><li>الثروة والرواتب تقديرات إعلامية، والعروض تُوسم بحالتها (رسمي/شائعة).</li><li>الصور الحقيقية غير مضمّنة؛ البطاقات رسوم بألوان الأندية، وروابط الحسابات الرسمية تقود لصور اللاعب.</li></ul></div>
+    <div class="pane"><h3>إخلاء مسؤولية</h3><p>التطبيق غير تابع لأي نادٍ أو لاعب أو اتحاد. الأسماء تُستخدم لأغراض تعريفية وتثقيفية. المعلومات قد تتغير بعد تاريخ التحقق، فراجع الروابط الحيّة.</p></div>
+  </div>
+</div></section>
+</main>
+
+<style>
+footer{background:var(--pitch2);color:#d7e8dc;text-align:center;padding:22px 16px;font-size:14px}
+footer b{color:#fff}
+</style>
+<footer>نجوم الملاعب FootStars — من إعداد <b>خضر أحمد عريقات</b> — <span id="footVer"></span></footer>
+
+<script src="data.js"></script>
+<script>
+{
+const P=(window.PLAYERS||[]).filter(p=>p&&p.id);
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const url=u=>/^https?:\/\//i.test(String(u||''))?esc(u):'';
+const arr=a=>Array.isArray(a)?a:[];
+const today=new Date();
+const age=d=>{if(!d)return null;const [y,m,dd]=String(d).split('-').map(Number);let a=today.getFullYear()-y;if(today.getMonth()+1<m||(today.getMonth()+1===m&&today.getDate()<dd))a--;return a};
+const mval=p=>{const s=String(p.market_value?.value||'').replace(/[,€\s]/g,'');const n=parseFloat(s);if(isNaN(n))return 0;return /bn|B/i.test(s)?n*1000:/k/i.test(s)?n/1000:n};
+const col=(p,i)=>{const c=arr(p.club_colors)[i];return /^#[0-9a-f]{3,8}$/i.test(c||'')?c:(i?'#ffffff':'#0f5d36')};
+const initials=p=>String(p.name_en||p.id).split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+const lum=h=>{h=h.replace('#','');if(h.length===3)h=h.split('').map(c=>c+c).join('');const r=parseInt(h.slice(0,2),16),g=parseInt(h.slice(2,4),16),b=parseInt(h.slice(4,6),16);return (r*299+g*587+b*114)/1000};
+let store={};try{store=JSON.parse(localStorage.getItem('fs')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('fs',JSON.stringify(store))}catch(e){}};
+
+function avatar(p,cls){
+  const a=col(p,0),b=col(p,1),num=esc(p.shirt_number??''),t=lum(a)>150?'#0b1a12':'#ffffff';
+  return `<svg class="${cls||'av'}" viewBox="0 0 200 200" role="img" aria-label="${esc(p.name_ar)}"><defs><linearGradient id="g${esc(p.id)}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${b}" stop-opacity=".35"/><stop offset="1" stop-color="${a}" stop-opacity=".15"/></linearGradient></defs><rect width="200" height="200" fill="url(#g${esc(p.id)})"/><path d="M62 40l24-10h28l24 10 30 26-16 24-14-9v94H62V81l-14 9-16-24z" fill="${a}" stroke="#0004" stroke-width="2"/><path d="M86 30q14 14 28 0" fill="none" stroke="${b}" stroke-width="6"/><path d="M48 90l-16-24 12-10 18 25zM152 90l16-24-12-10-18 25z" fill="${b}"/><text x="100" y="128" text-anchor="middle" font-family="Reem Kufi,sans-serif" font-weight="700" font-size="52" fill="${t}">${num}</text><text x="100" y="160" text-anchor="middle" font-family="IBM Plex Sans Arabic,sans-serif" font-weight="700" font-size="17" fill="${t}" opacity=".85" direction="ltr">${esc(initials(p))}</text><text x="186" y="28" text-anchor="end" font-size="22">${esc(p.flag||'')}</text></svg>`
+}
+
+/* hero */
+{
+  const latest=P.map(p=>p.last_verified).filter(Boolean).sort().pop()||'';
+  $('#heroStats').innerHTML=`<div>${P.length}<small>نجماً عالمياً</small></div><div>${new Set(P.flatMap(p=>arr(p.nationality))).size}<small>جنسية</small></div><div>${P.reduce((s,p)=>s+arr(p.quiz).length,0)}<small>سؤال تحدٍّ</small></div>`;
+  $('#verLine').textContent=latest?`آخر تحقق من البيانات: ${latest}`:'';$('#footVer').textContent=latest?`آخر تحديث للبيانات ${latest}`:'';
+  const s=$('#heroSvg');const pick=[...P].sort((x,y)=>mval(y)-mval(x)).slice(0,5);
+  const draw=()=>{const W=s.clientWidth||600,H=s.clientHeight||320;const cw=Math.min(120,W/5.2),ch=cw*1.35;
+    let cards=pick.map((p,i)=>{const n=pick.length,ang=(i-(n-1)/2)*11,x=W/2+(i-(n-1)/2)*cw*.72-cw/2,y=H*.5-ch/2+Math.abs(i-(n-1)/2)*10;
+      return `<g transform="rotate(${ang} ${x+cw/2} ${y+ch})"><rect x="${x}" y="${y}" width="${cw}" height="${ch}" rx="12" fill="#fff"/><rect x="${x+6}" y="${y+6}" width="${cw-12}" height="${cw-12}" rx="8" fill="${col(p,0)}"/><text x="${x+cw/2}" y="${y+cw*.62}" text-anchor="middle" font-family="Reem Kufi" font-weight="700" font-size="${cw*.36}" fill="${lum(col(p,0))>150?'#0b1a12':'#fff'}">${esc(p.shirt_number??'')}</text><text x="${x+cw/2}" y="${y+cw+ (ch-cw)/2+2}" text-anchor="middle" font-family="IBM Plex Sans Arabic" font-weight="700" font-size="${Math.max(10,cw*.1)}" fill="#0b1a12">${esc(p.name_ar)}</text></g>`}).join('');
+    s.innerHTML=`<defs><radialGradient id="fl" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+    <polygon points="${W*.12},${H} ${W*.88},${H} ${W*.74},${H*.55} ${W*.26},${H*.55}" fill="#1c7a46"/>
+    <polygon points="${W*.12},${H} ${W*.88},${H} ${W*.74},${H*.55} ${W*.26},${H*.55}" fill="none" stroke="#ffffffaa" stroke-width="2"/>
+    <line x1="${W*.19}" y1="${H*.78}" x2="${W*.81}" y2="${H*.78}" stroke="#ffffffaa" stroke-width="2"/><ellipse cx="${W/2}" cy="${H*.78}" rx="${W*.09}" ry="${H*.05}" fill="none" stroke="#ffffffaa" stroke-width="2"/>
+    ${[.08,.92].map(f=>`<line x1="${W*f}" y1="${H}" x2="${W*f}" y2="${H*.06}" stroke="#cfe3d6" stroke-width="3"/><rect x="${W*f-18}" y="${H*.03}" width="36" height="16" rx="3" fill="#fff"/><circle cx="${W*f}" cy="${H*.05}" r="${W*.35}" fill="url(#fl)"/>`).join('')}
+    ${cards}`};
+  const ro=new ResizeObserver(draw);ro.observe(s);
+}
+
+/* players album */
+{
+  const pos=[...new Set(P.map(p=>p.position).filter(Boolean))].sort(),lg=[...new Set(P.map(p=>p.league).filter(Boolean))].sort();
+  $('#fPos').innerHTML+=pos.map(x=>`<option>${esc(x)}</option>`).join('');$('#fLeague').innerHTML+=lg.map(x=>`<option>${esc(x)}</option>`).join('');
+  const render=()=>{const q=$('#q').value.trim().toLowerCase(),fp=$('#fPos').value,fl=$('#fLeague').value,so=$('#fSort').value;
+    let L=P.filter(p=>(!fp||p.position===fp)&&(!fl||p.league===fl)&&(!q||[p.name_ar,p.name_en,p.current_club,...arr(p.nationality),...arr(p.nicknames)].join(' ').toLowerCase().includes(q)));
+    L.sort(so==='value'?(a,b)=>mval(b)-mval(a):so==='young'?(a,b)=>String(b.dob).localeCompare(a.dob):so==='old'?(a,b)=>String(a.dob).localeCompare(b.dob):(a,b)=>String(a.name_ar).localeCompare(b.name_ar,'ar'));
+    $('#countLine').textContent=`${L.length} من ${P.length} لاعباً — اضغط على أي بطاقة لفتح الملف الكامل`;
+    $('#grid').innerHTML=L.length?L.map(p=>{const hurt=/مصاب/.test(p.current_injury_status||'');return `<a class="card" href="#p-${esc(p.id)}">${avatar(p)}<div class="meta"><h3>${esc(p.name_ar)}</h3><div class="sub">${esc(p.current_club||'')} · ${esc(p.position||'')}</div><span class="chip">${age(p.dob)??'–'} سنة</span>${p.market_value?.value?`<span class="chip">${esc(p.market_value.value)}</span>`:''}${hurt?'<span class="chip hurt">مصاب</span>':''}</div></a>`}).join(''):'<div class="empty">لا نتائج مطابقة. جرّب اسماً آخر أو أزل التصفية.</div>'};
+  ['#q','#fPos','#fLeague','#fSort'].forEach(id=>$(id).addEventListener('input',render));render();
+}
+
+/* dossier */
+const sections=[['over','نظرة عامة'],['career','المسيرة والألقاب'],['life','الحياة الشخصية'],['money','المال والصفقات'],['inj','الإصابات'],['skills','المهارات والتدريب'],['news','الأخبار والعروض'],['links','الروابط والتواصل'],['like','كيف تصبح مثله'],['src','المصادر']];
+const li=a=>arr(a).length?`<ul>${arr(a).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'<p class="note">غير متوفر</p>';
+const yt=q=>`https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`;
+const gn=q=>`https://news.google.com/search?q=${encodeURIComponent(q)}&hl=ar`;
+function pane(p,k){
+  const r=p.ratings||{},nt=p.national_team||{},ct=p.career_totals||{};
+  if(k==='over')return `<div class="cols"><div><h3>بطاقة تعريف</h3><table><tbody>
+   <tr><th>الاسم الكامل</th><td>${esc(p.full_name)}</td></tr><tr><th>الألقاب</th><td>${esc(arr(p.nicknames).join('، '))}</td></tr><tr><th>الجنسية</th><td>${esc(arr(p.nationality).join('، '))} ${esc(p.flag||'')}</td></tr><tr><th>تاريخ الميلاد</th><td>${esc(p.dob)} (${age(p.dob)??'–'} سنة)</td></tr><tr><th>مكان الميلاد</th><td>${esc(p.birthplace)}</td></tr><tr><th>الطول</th><td>${p.height_cm?esc(p.height_cm)+' سم':'–'}</td></tr><tr><th>المركز</th><td>${esc(p.position)}</td></tr><tr><th>القدم المفضلة</th><td>${esc(p.foot)}</td></tr><tr><th>النادي</th><td>${esc(p.current_club)} — ${esc(p.league)}</td></tr><tr><th>المنتخب</th><td>${esc(nt.team)}${nt.caps!=null?` — ${esc(nt.caps)} مباراة، ${esc(nt.goals)} هدفاً`:''}</td></tr><tr><th>نهاية العقد</th><td>${esc(p.contract_until)}</td></tr><tr><th>الحالة البدنية</th><td>${esc(p.current_injury_status)}</td></tr></tbody></table></div>
+   <div><h3>تقييم تقديري</h3>${[['pace','السرعة'],['shooting','التسديد'],['passing','التمرير'],['dribbling','المراوغة'],['defending','الدفاع'],['physical','البدنية']].map(([k,l])=>`<div class="meter"><span>${l}</span><i><b style="width:${Math.max(0,Math.min(99,+r[k]||0))}%"></b></i><span>${esc(r[k]??'–')}</span></div>`).join('')}<p class="note">أرقام تقديرية من الإحصائيات العامة.</p>
+   <h3>أسلوب اللعب</h3><p>${esc(p.playing_style)}</p><h3>كيف أصبح مشهوراً</h3><p>${esc(p.how_famous)}</p></div></div>`;
+  if(k==='career')return `<div class="cols"><div><h3>الأندية</h3><table class="stack"><thead><tr><th>النادي</th><th class="n">الفترة</th><th class="n">مباريات</th><th class="n">أهداف</th></tr></thead><tbody>${arr(p.clubs).map(c=>`<tr><td>${esc(c.club)}</td><td class="n">${esc(c.from)}–${esc(c.to??'الآن')}</td><td class="n">${esc(c.apps??'–')}</td><td class="n">${esc(c.goals??'–')}</td></tr>`).join('')}</tbody></table>
+   <p class="note">إجمالي المسيرة${ct.as_of?` حتى ${esc(ct.as_of)}`:''}: ${esc(ct.apps??'–')} مباراة، ${esc(ct.goals??'–')} هدفاً، ${esc(ct.assists??'–')} صناعة.</p>
+   <h3>الموسم الماضي</h3><p>${esc(p.season_2025_26)}</p><h3>الموسم الحالي</h3><p>${esc(p.season_2026_27)}</p></div>
+   <div><h3>ألقاب جماعية</h3>${li(p.team_trophies)}<h3>جوائز فردية</h3>${li(p.individual_awards)}</div></div><h3>دورة الحياة والمسيرة</h3><ul class="tl">${arr(p.timeline).map(t=>`<li><b>${esc(t.year)}</b>${esc(t.event)}</li>`).join('')}</ul>`;
+  if(k==='life')return `<div class="cols"><div><h3>الحالة الاجتماعية</h3><p>${esc(p.marital_status||'غير معلن')}</p><h3>الأبناء</h3><p>${p.children_count!=null?esc(p.children_count):'غير معلن'}</p><p class="note">نكتفي بالعدد حمايةً لخصوصية الأطفال.</p><h3>الهوايات</h3>${li(p.hobbies)}</div>
+   <div>${p.public_faith?.text?`<h3>الإيمان (كما صرّح به علناً)</h3><p>${esc(p.public_faith.text)}</p>${url(p.public_faith.source)?`<p class="note"><a href="${url(p.public_faith.source)}">المصدر</a></p>`:''}`:''}<h3>قضايا ومبادرات إنسانية</h3>${li(p.causes)}<h3>الملابس والرعاة</h3>${li(p.sponsors_kit)}<h3>معلومات طريفة</h3>${li(p.fun_facts)}</div></div>`;
+  if(k==='money'){const nw=p.net_worth_estimate||{},mv=p.market_value||{};return `<div class="cols"><div><h3>القيمة السوقية</h3><p class="big">${esc(mv.value||'–')}</p><p class="note">${esc(mv.source||'')} ${esc(mv.date||'')}</p><h3>الراتب</h3><p>${esc(p.salary_estimate||'–')}</p><h3>الثروة</h3><p>${esc(nw.value||'–')}</p><p class="note">${esc(nw.source||'')} — ${esc(nw.note||'تقدير')}</p><h3>الممتلكات والاستثمارات المعلنة</h3>${li(p.properties)}</div>
+   <div><h3>الصفقات والانتقالات</h3><table class="stack"><thead><tr><th class="n">السنة</th><th>من</th><th>إلى</th><th class="n">القيمة</th></tr></thead><tbody>${arr(p.transfers).map(t=>`<tr><td class="n">${esc(t.year)}</td><td>${esc(t.from)}</td><td>${esc(t.to)}</td><td class="n">${esc(t.fee)}</td></tr>`).join('')}</tbody></table></div></div>`}
+  if(k==='inj')return `<p><b>الحالة الآن:</b> ${esc(p.current_injury_status||'–')}</p><table class="stack"><thead><tr><th class="n">التاريخ</th><th>الإصابة</th><th class="n">أيام الغياب</th><th>الحالة</th></tr></thead><tbody>${arr(p.injuries).map(i=>`<tr><td class="n">${esc(i.date)}</td><td>${esc(i.injury)}</td><td class="n">${esc(i.days_out??'–')}</td><td>${esc(i.status)}</td></tr>`).join('')||'<tr><td colspan="4">لا إصابات مسجلة حديثاً</td></tr>'}</tbody></table>`;
+  if(k==='skills'){const tr=p.training||{};return `<div class="cols"><div><h3>أبرز المهارات</h3>${li(p.skills)}<h3>روتين التدريب والنظام اليومي</h3><p>${esc(tr.routine)}</p></div><div><h3>تمارينه وكيف تؤديها</h3>${arr(tr.exercises).map(e=>`<div class="ex"><h4>${esc(e.name)} <span class="chip">${esc(e.sets||'')}</span></h4><p>${esc(e.how)}</p><p class="note">الفائدة: ${esc(e.benefit)}</p></div>`).join('')}<p class="note">قبل أي تمرين: إحماء 10 دقائق، وراجع مدرباً مختصاً إن كانت لديك إصابة سابقة.</p></div></div>`}
+  if(k==='news')return `<div class="cols"><div><h3>آخر الأخبار</h3><ul class="news">${arr(p.latest_news).map(n=>`<li><time>${esc(n.date)}</time> — ${url(n.url)?`<a href="${url(n.url)}">${esc(n.headline_ar)}</a>`:esc(n.headline_ar)} <span class="note">(${esc(n.source)})</span></li>`).join('')||'<li>لا أخبار مسجلة</li>'}</ul><div class="links" style="margin-top:12px"><a href="${gn(p.news_query||p.name_en)}">أخبار ${esc(p.name_ar)} الحيّة الآن</a></div></div>
+   <div><h3>آخر العروض والشائعات</h3><ul class="news">${arr(p.latest_offers).map(o=>`<li><time>${esc(o.date)}</time> <span class="chip ${o.status==='رسمي'?'':''}">${esc(o.status)}</span><br>${esc(o.text)} ${url(o.source)?`<a class="note" href="${url(o.source)}">المصدر</a>`:''}</li>`).join('')||'<li>لا عروض معلنة</li>'}</ul><p class="note">الشائعات ليست حقائق حتى تُعلن رسمياً.</p></div></div>`;
+  if(k==='links'){const L=p.official_links||{};const names={instagram:'Instagram',x:'X (تويتر)',facebook:'Facebook',youtube:'YouTube',website:'الموقع الرسمي',club_profile:'صفحته في النادي',business_contact:'التواصل التجاري الرسمي'};
+   return `<h3>الحسابات والقنوات الرسمية</h3><div class="links">${Object.keys(names).filter(k=>url(L[k])).map(k=>`<a href="${url(L[k])}">${names[k]}</a>`).join('')||'<p class="note">لا روابط موثقة</p>'}</div><p class="note">للتواصل: استخدم الرسائل عبر الحسابات الرسمية أو صفحة الإدارة التجارية المعلنة. لا ننشر أرقاماً أو بريداً شخصياً.</p>
+   <h3>أبرز الأهداف والمهارات والتدريبات</h3><div class="links">${arr(p.highlights).filter(h=>url(h.url)).map(h=>`<a class="alt" href="${url(h.url)}">▶ ${esc(h.title)}</a>`).join('')}<a class="alt" href="${yt((p.name_en||'')+' training')}">▶ تدريباته</a><a class="alt" href="${yt((p.name_en||'')+' skills')}">▶ مهاراته</a></div>`}
+  if(k==='like')return `<h3>توصيات لتسير على خطاه</h3><ol class="steps">${arr(p.be_like_him).map(x=>`<li>${esc(x)}</li>`).join('')}</ol><h3>كيف صنع شهرته</h3><p>${esc(p.how_famous)}</p>`;
+  if(k==='src')return `<p>آخر تحقق: <b>${esc(p.last_verified)}</b></p><ul>${arr(p.sources).filter(url).map(s=>`<li><a href="${url(s)}" dir="ltr">${esc(s)}</a></li>`).join('')}</ul>`;
+  return '';
+}
+function openPlayer(id){
+  const p=P.find(x=>x.id===id);if(!p){location.hash='players';return}
+  const d=$('#dossier');
+  d.innerHTML=`<button class="back" id="back">→ العودة للألبوم</button><div class="dhead" style="--c1:${col(p,0)}">${avatar(p)}<div><h2>${esc(p.name_ar)}</h2><div class="en">${esc(p.name_en)}</div><div class="kv"><span>${esc(p.flag||'')} <b>${esc(arr(p.nationality).join('، '))}</b></span><span>النادي: <b>${esc(p.current_club)}</b></span><span>الرقم: <b>${esc(p.shirt_number??'–')}</b></span><span>العمر: <b>${age(p.dob)??'–'}</b></span><span>القيمة: <b>${esc(p.market_value?.value||'–')}</b></span></div><div class="kv">${arr(p.nicknames).map(n=>`<span class="chip" style="background:#ffffff26">${esc(n)}</span>`).join('')}</div></div></div>
+  <div class="dtabs" role="tablist">${sections.map(([k,l],i)=>`<button role="tab" data-k="${k}" aria-selected="${i===0}">${l}</button>`).join('')}</div><div class="pane" id="pane">${pane(p,'over')}</div>`;
+  d.querySelector('#back').onclick=()=>{location.hash='players'};
+  d.querySelectorAll('.dtabs button').forEach(b=>b.onclick=()=>{d.querySelectorAll('.dtabs button').forEach(x=>x.setAttribute('aria-selected',x===b));$('#pane').innerHTML=pane(p,b.dataset.k)});
+  window.scrollTo(0,0);
+}
+
+/* quiz */
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const BADGES=[['first','أول إجابة صحيحة',s=>s.total>=1],['five','سلسلة 5',s=>s.best>=5],['ten','سلسلة 10',s=>s.best>=10],['fifty','50 إجابة صحيحة',s=>s.total>=50],['speed','بطل الدقيقة (8+)',s=>(s.blitz||0)>=8]];
+const st=store.quiz||(store.quiz={total:0,best:0,streak:0,blitz:0});
+let mode='facts',cur=null,blitz=null;
+function genQ(m){
+  if(!P.length)return null;
+  if(m==='facts'){const pool=P.flatMap(p=>arr(p.quiz).filter(q=>arr(q.options).length>1).map(q=>({...q,who:p.name_ar})));if(!pool.length)return genQ('who');const q=pool[Math.floor(Math.random()*pool.length)];const o=q.options.map((t,i)=>({t,ok:i===q.answer}));return {title:q.q,tag:`عن ${q.who}`,opts:shuffle(o),explain:q.explain}}
+  const p=P[Math.floor(Math.random()*P.length)];const others=shuffle(P.filter(x=>x!==p));
+  if(m==='who'){const c=shuffle([`من ${arr(p.nationality).join(' و')}`,`يلعب في مركز ${p.position}`,`ولد عام ${String(p.dob).slice(0,4)}`,...arr(p.fun_facts).slice(0,2),arr(p.nicknames)[0]?`يُلقّب بـ «${arr(p.nicknames)[0]}»`:null].filter(Boolean)).slice(0,3);
+    return {title:'من هو اللاعب؟',clues:c,opts:shuffle([{t:p.name_ar,ok:true},...others.slice(0,3).map(x=>({t:x.name_ar,ok:false}))]),explain:`إنه ${p.name_ar} — ${p.current_club}.`}}
+  if(m==='club'){const wrong=shuffle([...new Set(others.map(x=>x.current_club).filter(c=>c&&c!==p.current_club))]).slice(0,3);return {title:`في أي نادٍ يلعب ${p.name_ar} حالياً؟`,opts:shuffle([{t:p.current_club,ok:true},...wrong.map(t=>({t,ok:false}))]),explain:`${p.name_ar} يلعب في ${p.current_club} بالرقم ${p.shirt_number??'–'}.`}}
+  if(m==='age'){const a=age(p.dob);const set=shuffle([a,a-2,a+3,a+1].filter((v,i,s)=>s.indexOf(v)===i));return {title:`كم عمر ${p.name_ar} اليوم؟`,opts:set.map(v=>({t:`${v} سنة`,ok:v===a})),explain:`ولد في ${p.dob}.`}}
+  if(m==='blitz')return genQ(['facts','who','club','age'][Math.floor(Math.random()*4)]);
+}
+function renderQ(){
+  const box=$('#qbox');cur=genQ(mode);if(!cur){box.innerHTML='<p>لا بيانات بعد.</p>';return}
+  box.innerHTML=`<div class="qtop"><span>${mode==='blitz'?`⏱ <span id="tLeft">${blitz?Math.ceil(blitz.left):60}</span> ث · ${blitz?blitz.score:0} نقطة`:`السلسلة: ${st.streak}`}</span><span>${esc(cur.tag||'')}</span></div>${mode==='blitz'?`<div class="timer"><b id="tBar" style="width:${blitz?blitz.left/60*100:100}%"></b></div>`:''}<h3>${esc(cur.title)}</h3>${cur.clues?`<ul class="clues">${cur.clues.map(c=>`<li>${esc(c)}</li>`).join('')}</ul>`:''}<div class="opts">${cur.opts.map((o,i)=>`<button data-i="${i}">${esc(o.t)}</button>`).join('')}</div><div id="qres"></div>`;
+  box.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>answer(+b.dataset.i));
+}
+function answer(i){
+  const box=$('#qbox'),bs=box.querySelectorAll('.opts button');if(bs[0].disabled)return;
+  bs.forEach((b,j)=>{b.disabled=true;if(cur.opts[j].ok)b.classList.add('ok');else if(j===i)b.classList.add('no')});
+  const ok=cur.opts[i].ok;if(ok){st.total++;st.streak++;st.best=Math.max(st.best,st.streak)}else st.streak=0;
+  if(blitz){if(ok)blitz.score++;save();sideRender();setTimeout(()=>{if(blitz)renderQ()},500);return}
+  save();sideRender();
+  $('#qres').innerHTML=`<p style="margin-top:12px"><b>${ok?'أحسنت! ✔':'ليست هذه.'}</b> ${esc(cur.explain||'')}</p><button class="next" id="nx">السؤال التالي ←</button>`;$('#nx').onclick=renderQ;
+}
+function sideRender(){
+  $('#qside').innerHTML=`<h3>سجلّك</h3><div class="cols" style="gap:8px"><div><div class="big">${st.total}</div><span class="note">إجابة صحيحة</span></div><div><div class="big">${st.best}</div><span class="note">أطول سلسلة</span></div><div><div class="big">${st.blitz||0}</div><span class="note">أفضل نتيجة في الدقيقة</span></div></div><h3 style="margin-top:14px">الشارات</h3><div class="badges">${BADGES.map(([k,l,f])=>`<span class="badge ${f(st)?'got':''}">${f(st)?'🏆':'🔒'} ${l}</span>`).join('')}</div><button class="back" id="rst" style="margin-top:16px">تصفير السجل</button>`;
+  $('#rst').onclick=()=>{Object.assign(st,{total:0,best:0,streak:0,blitz:0});save();sideRender()};
+}
+{
+  const M=[['facts','أسئلة المعلومات'],['who','من هو اللاعب؟'],['club','خمّن النادي'],['age','خمّن العمر'],['blitz','تحدي الدقيقة ⏱']];
+  $('#modes').innerHTML=M.map(([k,l])=>`<button data-m="${k}" class="${k===mode?'on':''}">${l}</button>`).join('');
+  $('#modes').querySelectorAll('button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;$('#modes').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));stopBlitz();if(mode==='blitz')startBlitz();renderQ()});
+  sideRender();renderQ();
+}
+function startBlitz(){blitz={left:60,score:0,t:setInterval(()=>{blitz.left-=.25;const tl=$('#tLeft'),tb=$('#tBar');if(tl)tl.textContent=Math.ceil(blitz.left);if(tb)tb.style.width=blitz.left/60*100+'%';if(blitz.left<=0){const s=blitz.score;stopBlitz();st.blitz=Math.max(st.blitz||0,s);save();sideRender();$('#qbox').innerHTML=`<h3>انتهى الوقت!</h3><p class="big">${s} نقطة</p><button class="next" id="again">حاول مجدداً</button>`;$('#again').onclick=()=>{startBlitz();renderQ()}}},250)}}
+function stopBlitz(){if(blitz){clearInterval(blitz.t);blitz=null}}
+
+/* compare */
+{
+  const opts=[...P].sort((a,b)=>String(a.name_ar).localeCompare(b.name_ar,'ar')).map(p=>`<option value="${esc(p.id)}">${esc(p.name_ar)}</option>`).join('');
+  $('#cA').innerHTML=opts;$('#cB').innerHTML=opts;if(P[1])$('#cB').value=P[1].id;if(P[0])$('#cA').value=P[0].id;
+  const K=[['pace','السرعة'],['shooting','التسديد'],['passing','التمرير'],['dribbling','المراوغة'],['defending','الدفاع'],['physical','البدنية']];
+  const draw=()=>{const a=P.find(p=>p.id===$('#cA').value),b=P.find(p=>p.id===$('#cB').value);if(!a||!b){$('#cmp').innerHTML='<p class="note">لا بيانات.</p>';return}
+    const row=(l,x,y,num)=>`<tr><td class="n">${esc(x)}</td><th style="text-align:center">${l}</th><td class="n" style="text-align:right">${esc(y)}</td></tr>`;
+    $('#cmp').innerHTML=`<div class="cols" style="align-items:center;text-align:center"><div>${avatar(a)}<h3>${esc(a.name_ar)}</h3></div><div>${avatar(b)}<h3>${esc(b.name_ar)}</h3></div></div>
+    ${K.map(([k,l])=>{const x=+a.ratings?.[k]||0,y=+b.ratings?.[k]||0;return `<div style="display:grid;grid-template-columns:minmax(0,1fr) 6em minmax(0,1fr);gap:8px;align-items:center;margin:8px 0"><div style="display:flex;justify-content:flex-end;gap:6px;align-items:center"><span>${x}</span><i style="display:block;height:14px;width:${x}%;border-radius:7px;background:${x>=y?'var(--acc)':'var(--line)'}"></i></div><b style="text-align:center">${l}</b><div style="display:flex;gap:6px;align-items:center"><i style="display:block;height:14px;width:${y}%;border-radius:7px;background:${y>=x?'var(--acc)':'var(--line)'}"></i><span>${y}</span></div></div>`}).join('')}
+    <table style="margin-top:14px"><tbody>${row('العمر',age(a.dob),age(b.dob))}${row('القيمة السوقية',a.market_value?.value||'–',b.market_value?.value||'–')}${row('أهداف المسيرة',a.career_totals?.goals??'–',b.career_totals?.goals??'–')}${row('مباريات دولية',a.national_team?.caps??'–',b.national_team?.caps??'–')}${row('ألقاب جماعية',arr(a.team_trophies).length,arr(b.team_trophies).length)}${row('جوائز فردية',arr(a.individual_awards).length,arr(b.individual_awards).length)}</tbody></table>`};
+  $('#cA').onchange=draw;$('#cB').onchange=draw;draw();
+}
+
+/* news */
+{
+  $('#nP').innerHTML+=P.map(p=>`<option value="${esc(p.id)}">${esc(p.name_ar)}</option>`).join('');
+  const draw=()=>{const f=$('#nP').value;const L=P.filter(p=>!f||p.id===f).flatMap(p=>arr(p.latest_news).map(n=>({...n,who:p.name_ar}))).sort((a,b)=>String(b.date).localeCompare(a.date)).slice(0,80);
+    $('#newsList').innerHTML=L.map(n=>`<li><time>${esc(n.date)}</time> · <b>${esc(n.who)}</b><br>${url(n.url)?`<a href="${url(n.url)}">${esc(n.headline_ar)}</a>`:esc(n.headline_ar)} <span class="note">(${esc(n.source)})</span></li>`).join('')||'<li>لا أخبار</li>';
+    $('#liveLinks').innerHTML=P.filter(p=>!f||p.id===f).map(p=>`<a class="alt" href="${gn(p.news_query||p.name_en)}">${esc(p.name_ar)}</a>`).join('')};
+  $('#nP').onchange=draw;draw();
+}
+
+/* how to be a star */
+{
+  const S=[['ابدأ مبكراً واستمتع','معظم النجوم بدأوا اللعب في الشارع أو الحيّ قبل العاشرة. الحب للعبة هو الوقود الذي يحمل آلاف ساعات التدريب.'],['انضم إلى أكاديمية أو نادٍ محلي','التدريب المنظّم مع مدرب مؤهل يبني الأساسيات الصحيحة: الاستلام، التمرير بالقدمين، التمركز.'],['أتقن الكرة بالقدمين','تدرّب يومياً 20–30 دقيقة على اللمسة الأولى والمراوغة بالقدم الأضعف؛ هذا ما يميّز المحترفين.'],['ابنِ جسداً رياضياً بأمان','سرعة، رشاقة، قوة جذع، ومرونة. تمارين وزن الجسم تكفي في الصغر، والأثقال بإشراف مختص بعد البلوغ.'],['النوم والغذاء جزء من التدريب','8–10 ساعات نوم، ماء كافٍ، غذاء متوازن غني بالبروتين والكربوهيدرات المعقدة، وبعد عن السكريات والسهر.'],['ذكاء اللعب','شاهد مباريات كاملة وراقب لاعباً في مركزك: أين يتحرك بدون كرة، ومتى يمرر، وكيف يدافع.'],['انشر موهبتك بشكل صحيح','بطولات المدارس والأندية، تجارب الأداء الرسمية، ومقاطع فيديو قصيرة لأبرز لقطاتك يرسلها مدربك للأندية.'],['الأخلاق والانضباط','الالتزام بالمواعيد، احترام المدرب والزملاء، الصبر على الإصابات والإخفاقات، والتوازن مع الدراسة.']];
+  $('#steps').innerHTML=S.map(([h,t])=>`<li><h4>${h}</h4><p style="margin:0">${t}</p></li>`).join('');
+  $('#lessons').innerHTML=shuffle(P).slice(0,9).map(p=>`<div><b>${esc(p.name_ar)}</b>${li(arr(p.be_like_him).slice(0,3))}<a class="note" href="#p-${esc(p.id)}">الملف الكامل ←</a></div>`).join('');
+}
+
+/* routing */
+const views=['players','quiz','compare','news','star','about'];
+function route(){
+  const h=location.hash.slice(1)||'players';const isP=h.startsWith('p-');const v=isP?'player':(views.includes(h)?h:'players');
+  document.querySelectorAll('main section[data-view]').forEach(s=>s.classList.toggle('on',s.dataset.view===v));
+  const cur='#'+(isP?'players':v);
+  document.querySelectorAll('.tabs a').forEach(a=>{if(a.getAttribute('href')===cur)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  $('#hero').style.display=(v==='players')?'':'none';
+  if(isP)openPlayer(h.slice(2));
+  if(v!=='quiz')stopBlitz();
+}
+addEventListener('hashchange',route);route();
+}
+</script>
+<script>try{if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}</script>
+</body>
+</html>
