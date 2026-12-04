@@ -15,16 +15,32 @@
   },
   "build": {
     "appId": "com.uraiqat.footstars",
-    "files": ["main.js", "app/**/*"],
-    "win": { "target": ["appx", "nsis"], "icon": "build/icon.png" },
+    "files": [
+      "main.js",
+      "app/**/*"
+    ],
+    "win": {
+      "target": [
+        "appx",
+        "nsis"
+      ],
+      "icon": "build/icon.png"
+    },
     "appx": {
-      "identityName": "REPLACE_WITH_PARTNER_CENTER_IDENTITY_NAME",
-      "publisher": "CN=REPLACE_WITH_PARTNER_CENTER_PUBLISHER_ID",
+      "identityName": "KhaderUraiqat.FootStars",
+      "publisher": "CN=00000000-0000-0000-0000-000000000000",
       "publisherDisplayName": "خضر أحمد عريقات",
       "displayName": "نجوم الملاعب FootStars",
-      "languages": ["ar-JO", "en-US"],
+      "languages": [
+        "ar-JO",
+        "en-US"
+      ],
       "backgroundColor": "#0a4728"
     },
-    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true }
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "artifactName": "FootStars-${version}.${ext}"
   }
 }

@@ -1,5 +1,15 @@
 name: Build Windows Store package
-on: [workflow_dispatch]
+on:
+  workflow_dispatch:
+    inputs:
+      identity_name:
+        description: "Package/Identity/Name from Partner Center"
+        required: false
+        default: ""
+      publisher:
+        description: "Package/Identity/Publisher (CN=...) from Partner Center"
+        required: false
+        default: ""
 jobs:
   build:
     runs-on: windows-latest
@@ -12,6 +22,18 @@ jobs:
         run: |
           New-Item -ItemType Directory -Force desktop/app | Out-Null
           Copy-Item index.html,data.js,manifest.webmanifest,icon-*.png desktop/app/
+      - name: Apply Partner Center identity
+        if: ${{ inputs.identity_name != '' && inputs.publisher != '' }}
+        shell: pwsh
+        working-directory: desktop
+        env:
+          ID_NAME: ${{ inputs.identity_name }}
+          PUB: ${{ inputs.publisher }}
+        run: |
+          $p = Get-Content package.json -Raw -Encoding utf8 | ConvertFrom-Json
+          $p.build.appx.identityName = $env:ID_NAME
+          $p.build.appx.publisher = $env:PUB
+          $p | ConvertTo-Json -Depth 20 | Set-Content package.json -Encoding utf8
       - working-directory: desktop
         run: npm install
       - working-directory: desktop
